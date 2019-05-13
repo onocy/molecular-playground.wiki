@@ -3,8 +3,8 @@
 * A _socket_ is created at a given port which is used as an output for the gesture commands. When a client connects to this port, the webcam begins reading in frames and adding them to `input_q` which is used by the workers. 
 ## Workers
 The **workers** initialized in the pool do three core tasks.
-1. Load the graph model
-2. Process the frames read from input against this graph model
+1. Load the graph model.
+2. Process the frames read from input against this graph model.
 3. Draw a bounding box on the image using the detection information and add to output.
 
 ## 1. Load the Graph Model
