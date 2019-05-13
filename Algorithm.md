@@ -1,6 +1,7 @@
 ## Initialization
 -  A series of variables are initialized... two most important being a _pool_ of workers that will use a group of multiprocessing queues to process frames, and the actual _webcam stream_ that will take frames as input. 
 * A _socket_ is created at a given port which is used as an output for the gesture commands. When a client connects to this port, the webcam begins reading in frames and adding them to `input_q` which is used by the workers. 
+---
 ## Workers
 The **workers** initialized in the pool do three core tasks.
 1. Load the graph model.
