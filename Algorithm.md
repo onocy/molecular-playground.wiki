@@ -23,4 +23,12 @@ The **workers** initialized in the pool do three core tasks.
 * An additional measurement, the midpoint of the box _(mid_x, mid_y)_, is calculated and added to a `midpoint_list`. 
 * The workers then add this `midpoint list` to the `midpoint queue` which is used to determine gestures. 
 
+---
+
+## Determining Gestures
+* The script runs a loop that reads in drawn frames from the output, and checks values within the midpoint queue.
+* If there exists values within the midpoint queue, then a delta value is created that checks against previous x, y values of the midpoint. 
+* If the delta is sufficiently small (small deltas are preferred across timesteps*), then a message is sent with the delta information. 
+* The JMOL app interprets this command (currently all that is implemented is `rotate`) which is a JSON message in this form: 
+* The current midpoint values become previous midpoint values which are then compared against new frames. 
 
