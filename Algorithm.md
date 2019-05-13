@@ -15,4 +15,12 @@ The **workers** initialized in the pool do three core tasks.
 ## 2. Process Frames
 * A frame is taken from a webcam stream, flipped, and put into a queue.
 * A pool is made that creates Asynchronous workers to run image processing tasks on frames.
-* The task being performed is object detection.
+* The task being performed is object detection, and bounding boxes and scores are found for each frame based on the passed detection_graph. 
+
+## 3. Drawing to Output
+* The boxes and scores are used within the `draw_box_on_image` function to add cv labels onto a frame in accordance with the detected position. 
+* A threshold is set for what is determined as a match, and only the boxes with a score above that threshold are drawn to the frame. 
+* An additional measurement, the midpoint of the box _(mid_x, mid_y)_, is calculated and added to a `midpoint_list`. 
+* The workers then add this `midpoint list` to the `midpoint queue` which is used to determine gestures. 
+
+
